@@ -2,52 +2,34 @@
 
 Repositório de estudos e exercícios de Python e Inteligência Artificial desenvolvidos durante o programa **Bradesco - Agentes de IA do Zero a Prática**, promovido pela [DIO](https://www.dio.me/) em parceria com o Bradesco.
 
-O conteúdo acompanha a evolução dos fundamentos da linguagem até aplicações práticas com dados. O destaque é o projeto de **Detecção de Anomalias em Transações em Python**, que explora como identificar possíveis fraudes em transações financeiras usando aprendizado de máquina.
+O repositório reúne exercícios de Python, análise de dados, automação, aprendizado de máquina e os primeiros estudos com agentes de IA usando CrewAI.
 
-## Projeto em destaque: detecção de anomalias
+## Projeto: detecção de anomalias
 
-O notebook [`Anomalias.ipynb`](learningPython02/07-ProjetoAnomalias/Anomalias.ipynb) usa um conjunto de dados público de transações com cartão de crédito e trata a identificação de fraude como um problema de classificação binária:
+O notebook [`Anomalias.ipynb`](learningPython02/07-ProjetoAnomalias/Anomalias.ipynb) explora a identificação de possíveis fraudes em transações com cartão de crédito como um problema de classificação. O exercício apresenta preparação de dados, desbalanceamento de classes e comparação de modelos como Regressão Logística, Random Forest e XGBoost, com métricas como precisão, recall e curvas ROC e Precision-Recall.
 
-- `Class = 0`: transação legítima;
-- `Class = 1`: transação classificada como fraude.
+É um projeto didático para praticar conceitos de aprendizado de máquina, não um sistema de detecção pronto para uso. O notebook carrega dados de uma URL pública e pode ser aberto no Jupyter ou Google Colab.
 
-Fraudes são muito menos frequentes do que transações legítimas. Por isso, o projeto aborda o desbalanceamento entre as classes e demonstra por que a acurácia, sozinha, não é suficiente para avaliar um modelo.
+## Estudos de CrewAI
 
-### Etapas exploradas
+Na pasta [`CrewAI/`](CrewAI) estão três notebooks introdutórios sobre o framework e a criação de equipes de agentes:
 
-1. Carregamento dos dados com **pandas** diretamente de uma URL pública.
-2. Inspeção inicial e análise da proporção entre as classes.
-3. Engenharia de atributos: transformação logarítmica do valor da transação e padronização.
-4. Separação dos dados em treino e teste, preservando a proporção das classes.
-5. Treinamento e comparação de modelos:
-   - Regressão Logística;
-   - Random Forest com pesos para lidar com o desbalanceamento;
-   - XGBoost.
-6. Exploração de estratégias de balanceamento, como undersampling e SMOTE.
-7. Avaliação com relatório de classificação, curva ROC, curva Precision-Recall e ajuste do limiar de decisão.
+- `fundamentos_crewai_conceitos_ecossistema.ipynb`: visão geral do ecossistema e dos conceitos de agente, tarefa e equipe (`Crew`), com execução sequencial.
+- `instalacao_configuracao_crewai.ipynb`: requisitos, instalação local ou no Colab, estrutura de projeto e configuração de credenciais.
+- `primeiros_passos_criando_seu_primeiro_agente_com_crewai.ipynb`: criação de agentes com papéis e objetivos diferentes, definição de tarefas e resultados esperados, execução com entradas e observação dos logs.
 
-### Como executar
+Os exemplos montam uma equipe com tarefas atribuídas a agentes e executam o fluxo com `kickoff`. Também mostram como direcionar resultados para arquivos Markdown e configurar a chave de API usando variáveis de ambiente ou os Secrets do Colab. As credenciais devem ser mantidas fora do código e nunca adicionadas ao repositório.
 
-O notebook pode ser aberto no [Google Colab](https://colab.research.google.com/) ou em um ambiente Jupyter com Python instalado. Ele busca os dados pela internet, portanto é necessário ter conexão para executar a célula de carregamento.
-
-Para instalar as bibliotecas utilizadas em um ambiente local:
-
-```bash
-python -m pip install pandas numpy scikit-learn matplotlib imbalanced-learn xgboost
-```
-
-Em seguida, abra `learningPython02/07-ProjetoAnomalias/Anomalias.ipynb` no Jupyter Notebook, JupyterLab ou VS Code e execute as células em ordem.
-
-### Observações sobre os resultados
-
-Este notebook é um exercício didático, não um sistema de detecção de fraude pronto para uso. Os resultados dependem do conjunto de dados, da preparação dos atributos, do modelo e do limiar escolhido; em um cenário real, falsos positivos e falsos negativos têm custos diferentes e precisam ser avaliados com cuidado.
-
-Para evitar vazamento de informação, transformações como a padronização devem ser ajustadas apenas com os dados de treino. Da mesma forma, técnicas de reamostragem, como SMOTE, devem ser aplicadas somente ao conjunto de treino — idealmente dentro de um pipeline. Esses cuidados são importantes ao evoluir o notebook para uma avaliação mais rigorosa.
+Abra os notebooks em um ambiente Jupyter ou no Google Colab e execute as células em ordem. Consulte os próprios notebooks para os comandos de instalação e configuração necessários a cada atividade.
 
 ## Organização do repositório
 
 ```text
 .
+├── CrewAI/
+│   ├── fundamentos_crewai_conceitos_ecossistema.ipynb
+│   ├── instalacao_configuracao_crewai.ipynb
+│   └── primeiros_passos_criando_seu_primeiro_agente_com_crewai.ipynb
 ├── learningPython01/
 │   ├── 00-Basicos/
 │   ├── 01-Operadores/
@@ -69,14 +51,14 @@ Para evitar vazamento de informação, transformações como a padronização de
 
 - **`learningPython01`**: exercícios introdutórios de Python, operadores, estruturas, strings, exceções e desafios.
 - **`learningPython02`**: listas, dicionários, funções, arquivos, manipulação de dados, automação, desafios e o projeto de anomalias.
+- **`CrewAI`**: fundamentos, instalação e criação de agentes e equipes com CrewAI.
 - **`prompts`**: arquivos de apoio relacionados a prompts e contexto do projeto.
 
 ## Objetivos de aprendizado
 
 - Consolidar a lógica de programação e os fundamentos de Python.
 - Praticar leitura, organização e análise de dados.
-- Conhecer etapas de um fluxo de aprendizado de máquina supervisionado.
-- Entender os desafios de classificação em bases desbalanceadas.
-- Comparar modelos e interpretar métricas além da acurácia.
+- Conhecer conceitos de aprendizado de máquina e classificação de dados.
+- Explorar a criação de agentes, tarefas e equipes com CrewAI.
 
 > Repositório educacional e em evolução, criado para acompanhar os estudos do programa.
